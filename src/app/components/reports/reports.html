@@ -1,0 +1,86 @@
+<div class="report-filter-box">
+  <div class="row g-0">
+    <div class="col-xxl-4 col-md-5">
+      <div class="report-sticky">
+        <app-page-wrapper [gridClass]="'col-12'" [title]="'reports_filter'">
+          <app-form-fields [label]="'generate_reports'" [for]="'type'">
+            <select2
+              class="custom-select"
+              [data]=" (reportsType$ | async)!.length ? (reportsType$ | async)! : []"
+              [placeholder]="'select_report' | translate"
+              (update)="selectType($event)"
+              noResultMessage="{{ 'no_data_found' | translate }}"
+            />
+          </app-form-fields>
+
+          <form [formGroup]="form" (ngSubmit)="submit()">
+            @for(field of (reportsFields$ | async)?.fields; track field) {
+            <div class="row">
+              <div class="col-12">
+                @if(field.type === 'text') {
+                <div>
+                  <app-form-fields [label]="field.label" [for]="field.name">
+                    <input
+                      class="form-control"
+                      [id]="field.name"
+                      type="text"
+                      placeholder="{{ field.placeholder }}"
+                      [formControlName]="field.name"
+                    />
+                  </app-form-fields>
+                </div>
+                } @if(field.type === 'select') {
+                <div>
+                  <app-form-fields [label]="field.label" [for]="field.name">
+                    <select2
+                      class="custom-select"
+                      [placeholder]="'select_store' | translate"
+                      [data]="field?.options?.length ? field?.options : []"
+                      [formControlName]="field.name"
+                      noResultMessage="{{ 'no_data_found' | translate }}"
+                      [id]="field.name"
+                      resettable
+                    />
+                  </app-form-fields>
+                </div>
+                } @if(field.type === 'date') {
+                <div>
+                  <app-form-fields [label]="field.label" [for]="field.label">
+                    <div class="custom-dp-dropdown">
+                      <input
+                        class="form-control"
+                        placeholder="dd/mm/yyyy"
+                        name="d2"
+                        (dateSelect)="onDateSelection($event)"
+                        ngbDatepicker
+                        #d2="ngbDatepicker"
+                      />
+                      <button class="btn bi bi-calendar3" (click)="d2.toggle()" type="button">
+                        <i class="ri-calendar-line"></i>
+                      </button>
+                    </div>
+                  </app-form-fields>
+                </div>
+                }
+              </div>
+            </div>
+            }
+            <app-button [type]="'submit'" [class]="'btn btn-theme ms-auto mt-sm-4 mt-2'">
+              {{ 'submit' | translate }}
+            </app-button>
+          </form>
+        </app-page-wrapper>
+      </div>
+    </div>
+
+    <div class="col-xxl-8 col-md-7">
+      <app-page-wrapper [gridClass]="'col-12'" [title]="'reports'">
+        <app-table
+          [tableConfig]="tableConfig"
+          [hasCheckbox]="true"
+          (tableChanged)="onTableChange($event)"
+        />
+      </app-page-wrapper>
+    </div>
+  </div>
+</div>

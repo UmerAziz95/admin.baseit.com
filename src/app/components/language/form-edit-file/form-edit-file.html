@@ -1,0 +1,59 @@
+<app-page-wrapper [title]="'translate'">
+  <app-form-fields [label]="'select_file_to_be_translate'" [for]="'role'" [required]="true">
+    <select2
+      class="custom-select"
+      [data]="(languageFiles$ |async) && (languageFiles$ |async)!.length ? (languageFiles$ | async)! : []"
+      [placeholder]="'select_file' | translate"
+      noResultMessage="{{'no_data_found' | translate }}"
+      (update)="changeFile($event)"
+      [value]="selectedFile"
+    />
+  </app-form-fields>
+  <hr />
+
+  <div class="theme-form theme-form-2 mega-form">
+    <div class="row justify-content-end">
+      <div class="col-xxl-5 col-sm-6">
+        <div class="align-items-center g-2 mb-4 row">
+          <label for="role-search" class="col-sm-3 fw-500 form-label-title mb-0"
+            >{{ 'search' | translate }} :</label
+          >
+          <div class="col-sm-9">
+            <input type="search" class="form-control w-100" id="role-search" [formControl]="term" />
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- <div class="role-search product-search justify-content-end w-auto d-flex align-items-center">
+    <label for="role-search" class="form-label">{{ 'search' | translate }} :</label>
+    <input type="search" class="form-control w-100" id="role-search" [formControl]="term">
+  </div> -->
+  @if (totalItems && totalItems > 0) {
+  <form class="theme-form theme-form-2 mega-form" [formGroup]="form" (ngSubmit)="update()">
+    @for (filed of ((languageFilesFields$ | async)?.data | keyvalue); track filed) { @if (filed) {
+    <app-form-fields [label]="filed.key" [for]="filed.key" [required]="true">
+      <input
+        class="form-control"
+        type="email"
+        placeholder="{{ 'enter_translate_value' | translate }}"
+        [name]="filed.key"
+        [formControlName]="filed.key"
+      />
+    </app-form-fields>
+    } }
+    <div class="w-100 text-end">
+      <app-button [id]="'language_file_btn'" type="submit"> Update </app-button>
+    </div>
+  </form>
+  } @if (((languageFilesFields$ | async)?.data | keyvalue)) {
+  <nav class="custom-pagination">
+    <app-pagination
+      [total]="totalItems"
+      [currentPage]="filter['page']"
+      [pageSize]="filter['paginate']"
+      (setPage)="setPaginate($event)"
+    />
+  </nav>
+  }
+</app-page-wrapper>

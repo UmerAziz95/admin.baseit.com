@@ -1,0 +1,159 @@
+@if (type() === 'edit') {
+<div>
+  <app-language-redirection [path]="'/publication'" [id]="id!" />
+</div>
+}
+<form class="theme-form theme-form-2 mega-form" [formGroup]="form" (ngSubmit)="submit()">
+  <div class="row">
+    <div class="col-10">
+      <app-form-fields [label]="'publisher_name'" [for]="'publisher_name'" [required]="true">
+        <input
+          class="form-control"
+          type="text"
+          placeholder="{{ 'enter_publisher_name' | translate }}"
+          name="publisher_name"
+          formControlName="publisher_name"
+        />
+        @if (form.controls['publisher_name'].touched &&
+        form.controls['publisher_name'].errors?.['required']) {
+        <div class="invalid-feedback">{{ 'publisher_name_is_required' | translate }}</div>
+        }
+      </app-form-fields>
+      <app-form-fields [label]="'slug'" [for]="'slug'">
+        <input
+          class="form-control"
+          id="slug"
+          type="text"
+          [value]="(publication$ | async)?.slug ? (publication$ | async)?.slug : form.get('publisher_name')?.value?.split(' ')?.join('-')"
+          placeholder="{{ 'enter_slug' | translate }}"
+          formControlName="slug"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'description'" [for]="'description'" [required]="true">
+        <textarea
+          class="form-control"
+          id="description"
+          placeholder="{{ 'enter_description' | translate }}"
+          formControlName="description"
+        ></textarea>
+        @if (form.controls['description'].touched &&
+        form.controls['description'].errors?.['required']) {
+        <div class="invalid-feedback">{{ 'description_is_required' | translate }}</div>
+        }
+      </app-form-fields>
+      <app-form-fields [label]="'logo'" [for]="'publisher_logo_id'" [required]="true">
+        <app-image-upload
+          [multipleImage]="false"
+          [accept]="[mediaConfig.image]"
+          [image]="(publication$ | async)?.publisher_logo!"
+          [helpText]="'*Upload image size 600x600px recommended'"
+          (selectedFiles)="selectPublisherLogo($event)"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'cover'" [for]="'author_cover_image_id'" [required]="false">
+        <app-image-upload
+          [multipleImage]="false"
+          [accept]="[mediaConfig.image]"
+          [image]="(publication$ | async)?.publisher_cover_image!"
+          [helpText]="'*Upload image size 600x600px recommended'"
+          (selectedFiles)="selectPublisherCoverImage($event)"
+        />
+        @if (form?.controls!['author_cover_image_id']?.touched &&
+        form?.controls!['author_cover_image_id']?.errors?.['required']) {
+        <div class="invalid-feedback">{{ 'country_is_required' | translate }}</div>
+        }
+      </app-form-fields>
+
+      <app-form-fields [label]="'country'" [for]="'country'" [required]="true">
+        <select2
+          class="custom-select"
+          [data]="(countries$ | async)?.length ? (countries$ | async)! : []"
+          [placeholder]="'select_country' | translate"
+          formControlName="country_id"
+          (update)="countryChange($event)"
+          resettable
+        />
+        @if (form?.controls!['country_id']?.touched &&
+        form?.controls!['country_id']?.errors?.['required']) {
+        <div class="invalid-feedback">{{ 'country_is_required' | translate }}</div>
+        }
+      </app-form-fields>
+      <app-form-fields [label]="'state'" [for]="'state'" [required]="true">
+        <select2
+          class="custom-select"
+          [data]="(states$ | async)?.length ? (states$ | async)! : [] "
+          [placeholder]="'select_state' | translate"
+          formControlName="state_id"
+          resettable
+        />
+        @if (form?.controls!['state_id'].touched &&
+        form?.controls!['state_id'].errors?.['required']) {
+        <div class="invalid-feedback">{{ 'state_is_required' | translate }}</div>
+        }
+      </app-form-fields>
+      <app-form-fields [label]="'city'" [for]="'city'" [required]="true">
+        <input
+          class="form-control"
+          type="text"
+          placeholder="{{'enter_city_name' | translate }}"
+          name="city"
+          formControlName="city"
+        />
+        @if (form.controls['city'].touched && form.controls['city'].errors?.['required']) {
+        <div class="invalid-feedback">{{ 'city_is_required' | translate }}</div>
+        }
+      </app-form-fields>
+      <app-form-fields [label]="'FaceBook'" [for]="'facebook'">
+        <input
+          type="url"
+          class="form-control"
+          placeholder="{{ 'enter_url' | translate }}"
+          formControlName="facebook"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'Instagram'" [for]="'instagram'">
+        <input
+          type="url"
+          class="form-control"
+          placeholder="{{ 'enter_url' | translate }}"
+          formControlName="instagram"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'Twitter'" [for]="'Twitter'">
+        <input
+          type="url"
+          class="form-control"
+          placeholder="{{ 'enter_url' | translate }}"
+          formControlName="twitter"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'youtube'" [for]="'youtube'">
+        <input
+          type="url"
+          class="form-control"
+          placeholder="{{ 'enter_url' | translate }}"
+          formControlName="youtube"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'pinterest'" [for]="'pinterest'">
+        <input
+          type="url"
+          class="form-control"
+          placeholder="{{ 'enter_url' | translate }}"
+          formControlName="pinterest"
+        />
+      </app-form-fields>
+      <app-form-fields [label]="'status' | translate" [for]="'status'" [required]="true">
+        <div class="form-check form-switch ps-0">
+          <label class="switch">
+            <input type="checkbox" id="status" formControlName="status" />
+            <span class="switch-state"></span>
+          </label>
+        </div>
+      </app-form-fields>
+    </div>
+  </div>
+  <app-button [id]="'blog_btn'">
+    {{ (type() === 'create' ? 'save_author' : 'update_author') | translate }}
+  </app-button>
+</form>

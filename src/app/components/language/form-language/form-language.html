@@ -1,0 +1,49 @@
+<form class="theme-form theme-form-2 mega-form" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-fields [label]="'name'" [for]="'name'">
+    <input
+      class="form-control"
+      type="text"
+      placeholder="{{ 'enter_name' | translate }}"
+      name="name"
+      formControlName="name"
+    />
+    @if (form.controls['name'].touched && form.controls['name'].errors?.['required']) {
+    <div class="invalid-feedback">{{ 'name_is_required' | translate }}</div>
+    }
+  </app-form-fields>
+  <app-form-fields [label]="'Locale'" [for]="'locale'">
+    <select2
+      class="custom-select"
+      [templates]="template"
+      [data]="filteredOptions"
+      [placeholder]="'select_locale' | translate"
+      formControlName="locale"
+      noResultMessage="{{ 'no_data_found' | translate }}"
+      [customSearchEnabled]="true"
+      (close)="searchDropdown($event)"
+      (search)="searchData($event)"
+      resettable
+    >
+      <ng-template #template let-data="label">{{ data }}</ng-template>
+    </select2>
+  </app-form-fields>
+  <app-form-fields [label]="'rtl'" [for]="'is_rtl'" [required]="false">
+    <div class="form-check form-switch ps-0">
+      <label class="switch">
+        <input type="checkbox" id="is_rtl" formControlName="is_rtl" />
+        <span class="switch-state"></span>
+      </label>
+    </div>
+  </app-form-fields>
+  <app-form-fields [label]="'status'" [for]="'status'" [required]="false">
+    <div class="form-check form-switch ps-0">
+      <label class="switch">
+        <input type="checkbox" id="status" formControlName="status" />
+        <span class="switch-state"></span>
+      </label>
+    </div>
+  </app-form-fields>
+  <app-button [id]="'language_btn'" [class]="'btn btn-theme ms-auto mt-4'" [type]="'submit'">
+    {{ (type() === 'create' ? 'save_language' : 'update_language') | translate }}
+  </app-button>
+</form>

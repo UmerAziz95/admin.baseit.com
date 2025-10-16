@@ -1,0 +1,17 @@
+<div class="language-list-box">
+  <h5>{{'edit_in_more_language' | translate}}:</h5>
+  <ul class="language-list">
+    @for(lang of (language$ | async)?.data; track lang.id) { @if(lang.status){
+    <li>
+      <a
+        [routerLink]="theme ? [theme, lang.locale, path()] : [path(), lang.locale, 'edit', id()]"
+        target="_blank"
+        [class.active]="isLang && language === lang.locale"
+      >
+        <!-- <div class="iti-flag {{ lang.flag }}"></div> -->
+        {{ lang.name }} <i class="ri-arrow-right-up-line"></i>
+      </a>
+    </li>
+    } }
+  </ul>
+</div>

@@ -1,0 +1,58 @@
+<form class="theme-form theme-form-2 mega-form" [formGroup]="form" (ngSubmit)="submit()">
+  <app-form-fields [label]="'name'" [for]="'name'" [required]="true">
+    <input
+      class="form-control"
+      type="text"
+      placeholder="{{ 'enter_name' | translate }}"
+      name="name"
+      formControlName="name"
+    />
+    @if (form.controls['name'].touched && form.controls['name'].errors?.['required']) {
+    <div class="invalid-feedback">{{ "name_is_required" | translate }}</div>
+    }
+  </app-form-fields>
+  @if (form.controls['place_points'].touched && form.controls['place_points'].errors?.['required'])
+  {
+  <div class="invalid-feedback">{{ "zone_is_required" | translate }}</div>
+  }
+
+  <div class="map-top-box">
+    <app-form-fields [label]="'status'" [for]="'status'" [required]="false">
+      <div class="form-check form-switch ps-0">
+        <label class="switch">
+          <input type="checkbox" id="status" formControlName="status" />
+          <span class="switch-state"></span>
+        </label>
+      </div>
+    </app-form-fields>
+  </div>
+
+  <app-form-fields [label]="'select_zone'" [for]="'zone_select'" [required]="false">
+    <div class="map-button-group">
+      <app-button
+        (click)="undo()"
+        [class]="'btn-outline btn'"
+        [type]="'button'"
+        [disabled]="undoStack.length === 0"
+      >
+        {{'undo' | translate}}
+      </app-button>
+
+      <app-button
+        (click)="redo()"
+        [class]="'btn-outline btn'"
+        [type]="'button'"
+        [disabled]="redoStack.length === 0"
+      >
+        {{'redo' | translate}}
+      </app-button>
+    </div>
+  </app-form-fields>
+  <div id="map" class="zone-map">
+    <google-map height="400px" width="100%" [center]="{lat: 37.7749, lng: -122.4194}" [zoom]="12" />
+  </div>
+
+  <app-button [id]="'zone_btn'">
+    {{ (type() === "create" ? "save_zone" : "update_zone") | translate }}
+  </app-button>
+</form>
